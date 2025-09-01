@@ -41,7 +41,11 @@ func ShutdownService(url string)error{
 	func (b *Buffer) Read(p []byte) (n int, err error)
 	正因为*bytes.Buffer实现了io.Reader接口要求的Read方法，所以它可以被视为io.Reader类型来使用。
 	*/
-	req,err :=http.NewRequest(http.MethodDelete,url,bytes.NewBuffer([]byte(url)))
+	//注销服务的URL应该传入服务端的url而不是客户端传递的
+	//http.NewRequest(http.MethodDelete,url,bytes.NewBuffer([]byte(url)))
+	//改为
+	//http.NewRequest(http.MethodDelete,ServicesURL,bytes.NewBuffer([]byte(url)))
+	req,err :=http.NewRequest(http.MethodDelete,ServicesURL,bytes.NewBuffer([]byte(url)))
 	if err !=nil{
 		return err
 	}
